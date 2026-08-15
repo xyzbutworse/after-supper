@@ -41,7 +41,8 @@ export const DinnerTable = forwardRef(function DinnerTable({ activeScene, onMemo
     <div className={`stage scene-${activeScene}`} ref={ref} onClick={handleClick}>
       <div className="ambient-grain" aria-hidden="true" />
       <div className="table-camera">
-        <div className="photo-frame" role="img" aria-label="A warm family dinner table moving backwards through the evening">
+        <div className="table-scene">
+          <div className="photo-frame" role="img" aria-label="A warm family dinner table moving backwards through the evening">
           <Asset src="/assets/table-after.webp" className="scene-photo photo-after" />
           <Asset src="/assets/table-before.webp" className="scene-photo photo-before" />
           <div className="photo-warmth" aria-hidden="true" />
@@ -102,6 +103,7 @@ export const DinnerTable = forwardRef(function DinnerTable({ activeScene, onMemo
           <div className="trace trace-plate" aria-hidden="true"><span>TRACE 03</span><b>SECOND HELPING</b></div>
           <div className="trace trace-recipe" aria-hidden="true"><span>RECIPE</span><b>HANDWRITTEN / 1998</b></div>
           <div className="trace trace-chair" aria-hidden="true"><span>CHAIR 06</span><b>ALWAYS LATE</b></div>
+        </div>
         </div>
       </div>
     </div>

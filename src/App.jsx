@@ -34,7 +34,7 @@ export default function App() {
     const duration = immediate || reducedMotion ? 0.16 : sceneId === 'complete' ? 1.6 : 0.9;
     const ease = sceneId === 'complete' ? 'power3.inOut' : 'power2.out';
 
-    const camera = root.querySelector('.table-camera');
+    const camera = root.querySelector('.table-scene');
     const afterPhoto = root.querySelector('.photo-after');
     const beforePhoto = root.querySelector('.photo-before');
     const plates = root.querySelectorAll('.meal-plate');

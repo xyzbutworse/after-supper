@@ -1,91 +1,17 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#0f0e0c" />
-  <meta name="description" content="After Supper — an interactive dinner memory reconstructed backwards through time." />
-  <title>20:47 — After Supper</title>
-  <link rel="stylesheet" href="./styles.css" />
-</head>
-<body>
-<main class="app is-ready" id="app">
-  <a class="skip-link" href="#story">Skip to the dinner story</a>
-  <header class="masthead" aria-label="Site controls">
-    <button class="wordmark" id="restart-top" aria-label="Restart After Supper">AFTER SUPPER</button>
-    <div class="masthead__meta"><span>SUNDAY</span><span id="mast-time">20:47</span></div>
-    <button class="restart" id="restart">Restart <kbd>R</kbd></button>
-  </header>
-
-  <div class="scene-shell" id="scene-shell">
-    <div class="stage scene-after" id="stage" style="--warmth:.16">
-      <div class="ambient-grain" aria-hidden="true"></div>
-      <div class="table-camera" id="camera">
-        <div class="photo-frame" role="img" aria-label="A warm family dinner table moving backwards through the evening">
-          <img class="scene-photo photo-after" src="./assets/table-after.webp" alt="" aria-hidden="true" draggable="false" />
-          <img class="scene-photo photo-before" src="./assets/table-before.webp" alt="" aria-hidden="true" draggable="false" />
-          <div class="photo-warmth" aria-hidden="true"></div><div class="photo-edge" aria-hidden="true"></div>
-          <div class="reconstruction-assets" aria-hidden="true">
-            <img src="./assets/plate-second-helping.webp" class="meal-plate meal-plate-1" alt="" />
-            <img src="./assets/plate-second-helping.webp" class="meal-plate meal-plate-2" alt="" />
-            <img src="./assets/plate-second-helping.webp" class="meal-plate meal-plate-3" alt="" />
-            <img src="./assets/plate-second-helping.webp" class="meal-plate meal-plate-4" alt="" />
-            <img src="./assets/plate-second-helping.webp" class="meal-plate meal-plate-5" alt="" />
-            <img src="./assets/plate-second-helping.webp" class="meal-plate meal-plate-6" alt="" />
-            <img src="./assets/stew-bowl.webp" class="asset-bowl" alt="" />
-            <img src="./assets/water-glass.webp" class="asset-glass asset-glass-1" alt="" />
-            <img src="./assets/water-glass.webp" class="asset-glass asset-glass-2" alt="" />
-            <img src="./assets/serving-spoon.webp" class="asset-spoon" alt="" />
-            <img src="./assets/linen-napkin.webp" class="asset-linen" alt="" />
-            <img src="./assets/recipe-card.webp" class="asset-recipe" alt="" />
-          </div>
-          <button type="button" class="memory-object hotspot hotspot-plate" data-memory="plate-03" aria-label="Open the memory from plate three" tabindex="-1"><span class="memory-marker" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="memory-object hotspot hotspot-bowl" data-memory="center-dish" aria-label="Open the handwritten family recipe" tabindex="-1"><span class="memory-marker" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="memory-object hotspot hotspot-glass" data-memory="glass" aria-label="Open the memory from the water glass" tabindex="-1"><span class="memory-marker" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="memory-object hotspot hotspot-spoon" data-memory="spoon" aria-label="Open the memory from the serving spoon" tabindex="-1"><span class="memory-marker" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="memory-object hotspot hotspot-linen" data-memory="cloth" aria-label="Open the memory from the family linen" tabindex="-1"><span class="memory-marker" aria-hidden="true"><i></i></span></button>
-          <button type="button" class="memory-object hotspot hotspot-chair" data-memory="chair-06" aria-label="Open the memory from chair six" tabindex="-1"><span class="memory-marker" aria-hidden="true"><i></i></span></button>
-          <div class="trace trace-plate" aria-hidden="true"><span>TRACE 03</span><b>SECOND HELPING</b></div>
-          <div class="trace trace-recipe" aria-hidden="true"><span>RECIPE</span><b>HANDWRITTEN / 1998</b></div>
-          <div class="trace trace-chair" aria-hidden="true"><span>CHAIR 06</span><b>ALWAYS LATE</b></div>
-        </div>
-      </div>
-    </div>
-    <div class="vignette" aria-hidden="true"></div>
-  </div>
-
-  <nav class="time-rail" aria-label="Dinner chronology">
-    <span class="time-rail__label" id="rail-label">TIME / 1 of 7</span>
-    <button class="active" data-index="0" aria-current="step"><span>20:47</span><i aria-hidden="true"></i></button>
-    <button data-index="1"><span>20:31</span><i aria-hidden="true"></i></button>
-    <button data-index="2"><span>20:09</span><i aria-hidden="true"></i></button>
-    <button data-index="3"><span>19:43</span><i aria-hidden="true"></i></button>
-    <button data-index="4"><span>19:21</span><i aria-hidden="true"></i></button>
-    <button data-index="5"><span>18:58</span><i aria-hidden="true"></i></button>
-    <button data-index="6"><span>19:14</span><i aria-hidden="true"></i></button>
-  </nav>
-
-  <div id="story" class="story">
-    <section data-index="0" class="story-section story-section--after" aria-labelledby="title-after"><div class="story-copy"><p class="meta">AFTER / TRACE 01</p><h1 id="title-after">You can tell a lot about a family by what they leave on the table.</h1><p class="lede">Six plates. One scraped pot. A chair still pushed back. Dinner has ended, but the room has not quite admitted it yet.</p><p class="scroll-cue"><span aria-hidden="true">↓</span> SCROLL BACK</p></div></section>
-    <section data-index="1" class="story-section story-section--last-bite" aria-labelledby="title-last-bite"><div class="story-copy"><p class="meta">LAST BITE / TRACE 02</p><h2 id="title-last-bite">Nobody remembers the last bite.</h2><p class="lede">Only that nobody wanted to be first to leave.</p></div></section>
-    <section data-index="2" class="story-section story-section--seconds" aria-labelledby="title-seconds"><div class="story-copy"><p class="meta">SECONDS / TRACE 03</p><h2 id="title-seconds">He said he was not hungry.</h2><p class="lede">He took three more spoonfuls anyway. The plate tells on him before anybody else does.</p></div></section>
-    <section data-index="3" class="story-section story-section--served" aria-labelledby="title-served"><div class="story-copy"><p class="meta">SERVED / TRACE 04</p><h2 id="title-served">The table gets louder before anyone says much.</h2><p class="lede">Bowls settle into the middle. Glasses fill. Somebody reaches across somebody else. This is the part no recipe writes down.</p></div></section>
-    <section data-index="4" class="story-section story-section--recipe" aria-labelledby="title-recipe"><div class="story-copy"><p class="meta">RECIPE / 1998—</p><h2 id="title-recipe">The recipe has never had measurements.</h2><p class="lede">There is only “enough,” “plenty,” and the instruction everyone eventually learns: taste it.</p></div></section>
-    <section data-index="5" class="story-section story-section--before" aria-labelledby="title-before"><div class="story-copy"><p class="meta">BEFORE / TRACE 06</p><h2 id="title-before">Before dinner, a table is just furniture.</h2><p class="lede">Clean plates. Folded napkins. Empty glasses. The meal waits in the middle, but none of the evening has happened yet.</p></div></section>
-    <section data-index="6" class="story-section story-section--complete" aria-labelledby="title-complete"><div class="story-copy"><p class="meta">THE TABLE / MEMORY 01</p><h2 id="title-complete">Everyone was still here.</h2><p class="lede">The plates fill. The glasses rise. The serving spoon returns. For a little while, nothing is missing.</p><div class="inspect-note"><span>THE TABLE IS OPEN</span><p>Tab or tap the marked objects to inspect six memories.</p></div></div></section>
-    <section class="epilogue" aria-labelledby="epilogue-title"><div><p class="meta">AFTER / AGAIN</p><h2 id="epilogue-title">Comfort food isn't what was on the plate.</h2><p class="epilogue__answer">It's remembering who was around it.</p><button class="text-button" id="restart-bottom">Restart the evening ↗</button></div></section>
-  </div>
-
-  <div class="sr-live" id="live" aria-live="polite">Dinner, 20:47. After.</div>
-
-  <div class="memory-layer" id="memory-layer" role="presentation" hidden>
-    <section class="memory-sheet" role="dialog" aria-modal="true" aria-labelledby="memory-title">
-      <div class="memory-art"><img id="memory-image" src="" alt="" /><span class="memory-art__index" id="memory-index"></span></div>
-      <div class="memory-copy"><div class="memory-sheet__rule"></div><p class="meta" id="memory-eyebrow"></p><h2 id="memory-title"></h2><p id="memory-body"></p><button class="text-button" id="memory-close">Close memory <span aria-hidden="true">×</span></button></div>
-    </section>
-  </div>
-</main>
-<script src="./app.js"></script>
-</body>
+    <meta name="theme-color" content="#11100e" />
+    <meta name="description" content="After Supper — an interactive dinner memory told backwards through the traces left on a family table." />
+    <title>After Supper</title>
+    <script type="module" crossorigin src="/assets/index-CcUdwAkG.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Uzy03Ocv.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#story">Skip to story</a>
+    <div id="root"></div>
+  </body>
 </html>
